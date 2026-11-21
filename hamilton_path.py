@@ -8,6 +8,8 @@ class HamiltonPathSAT:
         self.nodes = []
         self.edges = []
         self.n = 0
+        self.cnf = []
+        self.nr_vars = 0;
 
     def load_instance(self, input_file):
         """
@@ -43,6 +45,29 @@ class HamiltonPathSAT:
                     except ValueError:
                         continue
         self.edges = list(set(self.edges))
+
+        def var_to_id(self, node, pos):
+            """Mapuje (vrchol, pozice) na unikátní ID proměnné pro DIMACS (od 1)."""
+            return node * self.n + pos + 1
+
+        def id_to_var(self, var_id):
+            """spätne mapuje ID premennej na (vrchol, pozice)."""
+            var_id -= 1
+            return (var_id // self.n, var_id % self.n)
+
+        def encode(self):
+            self.cnf = []
+            self.nr_vars = self.n * self.n
+
+            # 1. Každý vrchol je na aspoň jedné pozici
+            for v in range(self.n):
+                self.cnf.append([self.var_to_id(v, i) for i in range(self.n)] + [0])
+
+            # 2. Každý vrchol je na nejvýše jedné pozici
+            for v in range(self.n):
+                for i in range(self.n):
+                    for j in range(i + 1, self.n):
+                        self.cnf.append([-self.var_to_id(v, i), -self.var_to_id(v, j), 0])
 
 
 if __name__ == "__main__":
