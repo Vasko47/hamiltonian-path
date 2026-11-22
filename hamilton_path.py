@@ -68,7 +68,15 @@ class HamiltonPathSAT:
                 for i in range(self.n):
                     for j in range(i + 1, self.n):
                         self.cnf.append([-self.var_to_id(v, i), -self.var_to_id(v, j), 0])
+            # 3. Na každej pozicii je aspoň jeden vrchol
+            for i in range(self.n):
+                self.cnf.append([self.var_to_id(v, i) for v in range(self.n)] + [0])
 
+            # 4. Na každé pozicii je nejviac jeden vrchol
+            for i in range(self.n):
+                for u in range(self.n):
+                    for v in range(u + 1, self.n):
+                        self.cnf.append([-self.var_to_id(u, i), -self.var_to_id(v, i), 0])
 
 if __name__ == "__main__":
     parser = ArgumentParser(description="Hamiltonian Path via SAT Solver Reduction")
