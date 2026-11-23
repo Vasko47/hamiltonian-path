@@ -1,6 +1,7 @@
 import sys
 import os
 from argparse import ArgumentParser
+import subprocess
 
 
 class HamiltonPathSAT:
@@ -77,6 +78,35 @@ class HamiltonPathSAT:
                 for u in range(self.n):
                     for v in range(u + 1, self.n):
                         self.cnf.append([-self.var_to_id(u, i), -self.var_to_id(v, i), 0])
+
+            # 5. Následníci v cestě musí být spojeni hranou
+
+            adj = [[False for _ in range(self.n)] for _ in range(self.n)]
+            for u, v in self.edges:
+                if u < self.n and v < self.n:
+                    adj[u][v] = True
+
+            for i in range(self.n - 1):
+                for u in range(self.n):
+                    for v in range(self.n):
+                        if u == v: continue
+                        if not adj[u][v]:
+                            self.cnf.append([-self.var_to_id(u, i), -self.var_to_id(v, i + 1), 0])
+    def solve(self, solver_path, cnf_path, verbosity):
+        # Uložení do DIMACS
+        with open(cnf_path, 'w') as f:
+            f.write(f"p cnf {self.nr_vars} {len(self.cnf)}\n")
+            for clause in self.cnf:
+                f.write(" ".join(map(str, clause)) + "\n")
+
+        # Volání solveru
+        try:
+            cmd = [solver_path, "-model", f"-verb={verbosity}", cnf_path]
+            result = subprocess.run(cmd, capture_output=True, text=True)
+            return result
+        except FileNotFoundError:
+            print(f"Solver nebyl nalezen na cestě: {solver_path}")
+            return None
 
 if __name__ == "__main__":
     parser = ArgumentParser(description="Hamiltonian Path via SAT Solver Reduction")
