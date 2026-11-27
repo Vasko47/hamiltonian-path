@@ -108,11 +108,57 @@ class HamiltonPathSAT:
             print(f"Solver nebyl nalezen na cestě: {solver_path}")
             return None
 
+    def decode_and_print(self, result):
+        if result is None:
+            return
+
+        output = result.stdout
+        # Glucose obvykle vrací SATISFIABLE/UNSATISFIABLE na stdout
+        if "UNSATISFIABLE" in output or result.returncode == 20:
+            print("Hamiltonovská cesta neexistuje (UNSAT).")
+        elif "SATISFIABLE" in output or result.returncode == 10:
+            print("Hamiltonovská cesta byla nalezena (SAT):")
+            model = []
+            for line in output.splitlines():
+                if line.startswith('v'):
+                    parts = line.split()
+                    for p in parts[1:]:
+                        val = int(p)
+                        if val == 0: break
+                        model.append(val)
+
+            if not model:
+                # Zkusíme najít model bez prefixu 'v', pokud by solver vypadal jinak
+                pass
+
+            # Dekódování cesty
+            path = [None] * self.n
+            for lit in model:
+                if lit > 0:
+                    node, pos = self.id_to_var(lit)
+                    if pos < self.n:
+                        path[pos] = node
+
+            if None in path:
+                print("Chyba pri dekódování cesty.")
+            else:
+                print(" -> ".join(map(str, path)))
+        else:
+            print("Solver skončil s neznámym výsledkom.")
+
 if __name__ == "__main__":
     parser = ArgumentParser(description="Hamiltonian Path via SAT Solver Reduction")
     parser.add_argument("-i", "--input", required=True, help="Vstupný súbor s grafom")
+    parser.add_argument("-o", "--output", default="formula.cnf", help="Soubor pro CNF formuli")
+    parser.add_argument("-s", "--solver", default="glucose", help="Cesta k SAT solveru Glucose")
+    parser.add_argument("-v", "--verb", type=int, default=1, choices=[0, 1], help="Upovídanost solveru")
+
     args = parser.parse_args()
 
     hamiltonpath = HamiltonPathSAT()
     hamiltonpath.load_instance(args.input)
+    hamiltonpath.encode()
+    res = hamiltonpath.solve(args.solver, args.output, args.verb)
+    if res:
+        hamiltonpath.decode_and_print(res)
     print(f"Načitanych {hamiltonpath.n} vrcholov a {len(hamiltonpath.edges)} hran.")
