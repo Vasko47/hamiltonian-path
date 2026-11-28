@@ -13,7 +13,7 @@ Hamiltonovská cesta v neorientovanom grafe $G = (V, E)$ je cesta, ktorá navšt
 ### Rozhodovacie premenné
 - $x_{v,i}$: booleovská premenná, ktorá je pravdivá, ak je vrchol $v \in V$ na pozícii $i \in \{0, \dots, n-1\}$ v hamiltonovskej ceste. Spolu $n^2$ premenných.
 
-### Obmedzenia (constraints) v CNF
+### Obmedzenia  v CNF
 1. **Každý vrchol sa v ceste objaví aspoň raz:**
    $\forall v \in V: \bigvee_{i=0}^{n-1} x_{v,i}$
 2. **Každý vrchol sa v ceste objaví najviac raz:**
