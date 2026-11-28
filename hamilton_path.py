@@ -145,6 +145,9 @@ class HamiltonPathSAT:
                 print(" -> ".join(map(str, path)))
         else:
             print("Solver skončil s neznámym výsledkom.")
+            # Zkusíme skontrolovat stderr pro chyby
+            if result.stderr:
+                print(f"Chyba solveru: {result.stderr}")
 
 if __name__ == "__main__":
     parser = ArgumentParser(description="Hamiltonian Path via SAT Solver Reduction")
@@ -152,13 +155,24 @@ if __name__ == "__main__":
     parser.add_argument("-o", "--output", default="formula.cnf", help="Soubor pro CNF formuli")
     parser.add_argument("-s", "--solver", default="glucose", help="Cesta k SAT solveru Glucose")
     parser.add_argument("-v", "--verb", type=int, default=1, choices=[0, 1], help="Upovídanost solveru")
+    parser.add_argument("-p", "--print-cnf", action="store_true", help="Vypíše CNF na standardní výstup")
 
     args = parser.parse_args()
 
     hamiltonpath = HamiltonPathSAT()
     hamiltonpath.load_instance(args.input)
     hamiltonpath.encode()
+    if args.print_cnf:
+        print(f"p cnf {hamiltonpath.nr_vars} {len(hamiltonpath.cnf)}")
+        for clause in hamiltonpath.cnf:
+            print(" ".join(map(str, clause)))
+
     res = hamiltonpath.solve(args.solver, args.output, args.verb)
     if res:
+        if args.verb > 0:
+            print("--- Štatistiky solveru ---")
+            for line in res.stdout.splitlines():
+                if line.startswith('c'):
+                    print(line)
+            print("--------------------------")
         hamiltonpath.decode_and_print(res)
-    print(f"Načitanych {hamiltonpath.n} vrcholov a {len(hamiltonpath.edges)} hran.")
