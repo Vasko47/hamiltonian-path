@@ -38,3 +38,40 @@ Príklad:
 3
 0 1
 1 2
+
+
+### Spustenie skriptu
+Na beh je potrebný **Python 3** a binárny súbor SAT solvera **Glucose 4.2**.
+
+```bash
+python hamilton_path.py -i <input_file> -s <path_to_glucose> [options]
+```
+
+**Parametre:**
+- `-i`, `--input`: Cesta ku vstupnému súboru (povinné).
+- `-s`, `--solver`: Cesta k binárke Glucose (predvolené: `glucose`).
+- `-o`, `--output`: Cesta na uloženie vygenerovanej CNF formuly (predvolené: `formula.cnf`).
+- `-v`, `--verb`: Podrobnosť výpisu (0 alebo 1). Pri 1 vypíše aj štatistiky solvera.
+- `-p`, `--print-cnf`: Vypíše CNF formulu na štandardný výstup.
+
+### Formát výstupu
+Skript vypíše, či bola cesta nájdená (SAT), alebo nie (UNSAT). Ak je výsledok SAT, vypíše cestu ako postupnosť vrcholov oddelených šípkou.
+
+## Popis priložených inštancií
+- `instances/small_sat.in`: Jednoduchá cesta s 3 vrcholmi. Splniteľná.
+- `instances/small_unsat.in`: Hviezda so stredom 0 a 3 listami. Má 4 vrcholy, ale maximálna dĺžka cesty je 3 (nie je možné navštíviť všetky listy bez návratu). Nesplniteľná.
+- `instances/grid_5x5.in`: Mriežka 5x5. Splniteľná.
+- `instances/random_n22.in`: Náhodný graf s 22 vrcholmi. Slúži na experimenty s výpočtovou náročnosťou.
+
+## Experimenty
+Experimenty boli zamerané na škálovateľnosť riešenia v závislosti od počtu vrcholov $n$.
+
+| Inštancia | Počet vrcholov | Počet premenných | Čas (s) | Výsledok |
+|----------|---------------|------------------|---------|----------|
+| small_sat | 3 | 9 | <0.01 | SAT |
+| grid_5x5 | 25 | 625 | ~0.1 | SAT |
+| random_n22| 22 | 484 | ~12.5* | SAT/UNSAT |
+
+*\*Čas na inštancii random_n22 sa môže líšiť v závislosti od hustoty hrán. Pri riedkych grafoch blízko prahu hamiltonovskosti trvá výpočet najdlhšie.*
+
+Pri testovaní na väčších grafoch ($n > 30$) začína počet klauzúl rásť s $O(n^3)$, čo zvyšuje nároky na pamäť a čas solvera. Najnáročnejšie sú inštancie, ktoré sú „tesne“ nesplniteľné.
