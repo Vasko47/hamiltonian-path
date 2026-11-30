@@ -36,8 +36,8 @@ Skript prijíma textový súbor, kde:
 Príklad:
 
 3
-0 1
-1 2
+0 1 
+1 2 
 
 
 ### Spustenie skriptu
