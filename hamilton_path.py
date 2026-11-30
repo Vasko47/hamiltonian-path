@@ -47,51 +47,51 @@ class HamiltonPathSAT:
                         continue
         self.edges = list(set(self.edges))
 
-        def var_to_id(self, node, pos):
-            """Mapuje (vrchol, pozice) na unikátní ID proměnné pro DIMACS (od 1)."""
-            return node * self.n + pos + 1
+    def var_to_id(self, node, pos):
+        """Mapuje (vrchol, pozice) na unikátní ID proměnné pro DIMACS (od 1)."""
+        return node * self.n + pos + 1
 
-        def id_to_var(self, var_id):
-            """spätne mapuje ID premennej na (vrchol, pozice)."""
-            var_id -= 1
-            return (var_id // self.n, var_id % self.n)
+    def id_to_var(self, var_id):
+        """spätne mapuje ID premennej na (vrchol, pozice)."""
+        var_id -= 1
+        return (var_id // self.n, var_id % self.n)
 
-        def encode(self):
-            self.cnf = []
-            self.nr_vars = self.n * self.n
+    def encode(self):
+        self.cnf = []
+        self.nr_vars = self.n * self.n
 
-            # 1. Každý vrchol je na aspoň jedné pozici
-            for v in range(self.n):
-                self.cnf.append([self.var_to_id(v, i) for i in range(self.n)] + [0])
+        # 1. Každý vrchol je na aspoň jedné pozici
+        for v in range(self.n):
+            self.cnf.append([self.var_to_id(v, i) for i in range(self.n)] + [0])
 
-            # 2. Každý vrchol je na nejvýše jedné pozici
-            for v in range(self.n):
-                for i in range(self.n):
-                    for j in range(i + 1, self.n):
-                        self.cnf.append([-self.var_to_id(v, i), -self.var_to_id(v, j), 0])
-            # 3. Na každej pozicii je aspoň jeden vrchol
+        # 2. Každý vrchol je na nejvýše jedné pozici
+        for v in range(self.n):
             for i in range(self.n):
-                self.cnf.append([self.var_to_id(v, i) for v in range(self.n)] + [0])
+                for j in range(i + 1, self.n):
+                    self.cnf.append([-self.var_to_id(v, i), -self.var_to_id(v, j), 0])
+        # 3. Na každej pozicii je aspoň jeden vrchol
+        for i in range(self.n):
+            self.cnf.append([self.var_to_id(v, i) for v in range(self.n)] + [0])
 
-            # 4. Na každé pozicii je nejviac jeden vrchol
-            for i in range(self.n):
-                for u in range(self.n):
-                    for v in range(u + 1, self.n):
-                        self.cnf.append([-self.var_to_id(u, i), -self.var_to_id(v, i), 0])
+        # 4. Na každé pozicii je nejviac jeden vrchol
+        for i in range(self.n):
+            for u in range(self.n):
+                for v in range(u + 1, self.n):
+                    self.cnf.append([-self.var_to_id(u, i), -self.var_to_id(v, i), 0])
 
-            # 5. Následníci v cestě musí být spojeni hranou
+        # 5. Následníci v cestě musí být spojeni hranou
 
-            adj = [[False for _ in range(self.n)] for _ in range(self.n)]
-            for u, v in self.edges:
-                if u < self.n and v < self.n:
-                    adj[u][v] = True
+        adj = [[False for _ in range(self.n)] for _ in range(self.n)]
+        for u, v in self.edges:
+            if u < self.n and v < self.n:
+                adj[u][v] = True
 
-            for i in range(self.n - 1):
-                for u in range(self.n):
-                    for v in range(self.n):
-                        if u == v: continue
-                        if not adj[u][v]:
-                            self.cnf.append([-self.var_to_id(u, i), -self.var_to_id(v, i + 1), 0])
+        for i in range(self.n - 1):
+            for u in range(self.n):
+                for v in range(self.n):
+                    if u == v: continue
+                    if not adj[u][v]:
+                        self.cnf.append([-self.var_to_id(u, i), -self.var_to_id(v, i + 1), 0])
     def solve(self, solver_path, cnf_path, verbosity):
         # Uložení do DIMACS
         with open(cnf_path, 'w') as f:

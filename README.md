@@ -34,12 +34,9 @@ Skript prijíma textový súbor, kde:
 - Na každom ďalšom riadku je dvojica čísel $u$ $v$ oddelená medzerou, ktorá predstavuje hranu medzi vrcholmi $u$ a $v$.
 
 Príklad:
-
-3
-0 1 
-1 2 
-
-
+*3
+*0 1 
+*1 2 
 ### Spustenie skriptu
 Na beh je potrebný **Python 3** a binárny súbor SAT solvera **Glucose 4.2**.
 
