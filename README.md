@@ -45,10 +45,11 @@ Na beh je potrebný **Python 3** a binárny súbor SAT solvera **Glucose 4.2**.
 ```bash
 python hamilton_path.py -i <input_file> -s <path_to_glucose> 
 ```
+ očakáva sa že používateľ bude mať glucose 4.2 nainštalovaný. Ak tak tomu nie je potom Glucose je na [audemard/glucose: The glucose SAT solver](https://github.com/audemard/glucose/)
 
 **Parametre:**
 - `-i`, `--input`: Cesta ku vstupnému súboru (povinné).
-- `-s`, `--solver`: Cesta k binárke Glucose (predvolené: `glucose`).
+- `-s`, `--solver`: Cesta k binárke Glucose (predvolené: `glucose/simp/glucose_static`).
 - `-o`, `--output`: Cesta na uloženie vygenerovanej CNF formuly (predvolené: `formula.cnf`).
 - `-v`, `--verb`: Podrobnosť výpisu (0 alebo 1). Pri 1 vypíše aj štatistiky solvera.
 - `-p`, `--print-cnf`: Vypíše CNF formulu na štandardný výstup.

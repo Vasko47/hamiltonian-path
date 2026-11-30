@@ -153,7 +153,7 @@ if __name__ == "__main__":
     parser = ArgumentParser(description="Hamiltonian Path via SAT Solver Reduction")
     parser.add_argument("-i", "--input", required=True, help="Vstupný súbor s grafom")
     parser.add_argument("-o", "--output", default="formula.cnf", help="Soubor pro CNF formuli")
-    parser.add_argument("-s", "--solver", default="glucose", help="Cesta k SAT solveru Glucose")
+    parser.add_argument("-s", "--solver", default="glucose/simp/glucose_static", help="Cesta k SAT solveru Glucose")
     parser.add_argument("-v", "--verb", type=int, default=1, choices=[0, 1], help="Upovídanost solveru")
     parser.add_argument("-p", "--print-cnf", action="store_true", help="Vypíše CNF na standardní výstup")
 
