@@ -34,14 +34,16 @@ Skript prijíma textový súbor, kde:
 - Na každom ďalšom riadku je dvojica čísel $u$ $v$ oddelená medzerou, ktorá predstavuje hranu medzi vrcholmi $u$ a $v$.
 
 Príklad:
-*3
-*0 1 
-*1 2 
+```
+3
+0 1
+1 2
+```
 ### Spustenie skriptu
 Na beh je potrebný **Python 3** a binárny súbor SAT solvera **Glucose 4.2**.
 
 ```bash
-python hamilton_path.py -i <input_file> -s <path_to_glucose> [options]
+python hamilton_path.py -i <input_file> -s <path_to_glucose> 
 ```
 
 **Parametre:**
@@ -63,11 +65,11 @@ Skript vypíše, či bola cesta nájdená (SAT), alebo nie (UNSAT). Ak je výsle
 ## Experimenty
 Experimenty boli zamerané na škálovateľnosť riešenia v závislosti od počtu vrcholov $n$.
 
-| Inštancia | Počet vrcholov | Počet premenných | Čas (s) | Výsledok |
-|----------|---------------|------------------|---------|----------|
-| small_sat | 3 | 9 | <0.01 | SAT |
-| grid_5x5 | 25 | 625 | ~0.1 | SAT |
-| random_n22| 22 | 484 | ~12.5* | SAT/UNSAT |
+| Inštancia  | Počet vrcholov | Počet premenných | Čas (s) | Výsledok  |
+| ---------- | -------------- | ---------------- | ------- | --------- |
+| small_sat  | 3              | 9                | <0.01   | SAT       |
+| grid_5x5   | 25             | 625              | ~0.1    | SAT       |
+| random_n22 | 22             | 484              | ~12.5*  | SAT/UNSAT |
 
 *\*Čas na inštancii random_n22 sa môže líšiť v závislosti od hustoty hrán. Pri riedkych grafoch blízko prahu hamiltonovskosti trvá výpočet najdlhšie.*
 
